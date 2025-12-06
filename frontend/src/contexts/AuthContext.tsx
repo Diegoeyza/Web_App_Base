@@ -1,6 +1,8 @@
+'use client';
+
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { User, AuthContextType } from '../types/auth';
-import { authService } from '../services/authService';
+import { authService } from '../lib/authService';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 

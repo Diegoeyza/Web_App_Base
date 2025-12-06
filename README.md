@@ -1,12 +1,12 @@
 # Web App Base
 
-A modular web application base with React TypeScript frontend, Django backend, PostgreSQL database, and Google OAuth authentication, all containerized with Docker.
+A modern, scalable web application base with Next.js 14 frontend, Django backend, PostgreSQL database, and Google OAuth authentication, all containerized with Docker.
 
 ## 🏗️ Architecture
 
 ```
 Web_App_Base/
-├── frontend/          # React TypeScript application
+├── frontend/          # Next.js 14 TypeScript application
 ├── backend/           # Django REST API
 ├── docker-compose.yml # Docker orchestration
 └── .env              # Environment variables
@@ -14,11 +14,12 @@ Web_App_Base/
 
 ## 🚀 Features
 
-- **Frontend**: React 18 with TypeScript, Material-UI, React Router
+- **Frontend**: Next.js 14 with App Router, React 18, TypeScript, Material-UI
 - **Backend**: Django 4.2 with Django REST Framework
 - **Database**: PostgreSQL 15
-- **Authentication**: Google OAuth 2.0
+- **Authentication**: Google OAuth 2.0 with JWT tokens
 - **Containerization**: Docker & Docker Compose
+- **UI/UX**: Apple-inspired dark mode with theme toggle
 - **Development**: Hot-reload enabled for both frontend and backend
 
 ## 📋 Prerequisites
@@ -45,10 +46,12 @@ cp .env.example .env
 2. Create a new project or select existing one
 3. Enable Google+ API
 4. Create OAuth 2.0 credentials (Web application)
-5. Add authorized redirect URIs:
-   - `http://localhost:8000/accounts/google/login/callback/`
+5. Add authorized JavaScript origins:
    - `http://localhost:3000`
-6. Copy Client ID and Client Secret to `.env` file
+   - `http://localhost:8000`
+6. Add authorized redirect URIs:
+   - `http://localhost:8000/api/auth/google/`
+7. Copy Client ID to `.env` file as `GOOGLE_CLIENT_ID`
 
 ### 3. Run with Docker
 
@@ -95,7 +98,7 @@ python manage.py runserver
 ```bash
 cd frontend
 npm install
-npm start
+npm run dev
 ```
 
 **Database:**

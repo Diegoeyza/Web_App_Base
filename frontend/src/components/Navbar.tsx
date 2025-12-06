@@ -1,75 +1,106 @@
+'use client';
+
 import React from 'react';
-import { AppBar, Toolbar, Typography, Button, Box, IconButton } from '@mui/material';
+import { useRouter } from 'next/navigation';
+import {
+  AppBar,
+  Toolbar,
+  Typography,
+  Button,
+  IconButton,
+  Box,
+  Avatar,
+  Menu,
+  MenuItem,
+} from '@mui/material';
 import { Brightness4, Brightness7 } from '@mui/icons-material';
-import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
 
 const Navbar: React.FC = () => {
   const { user, logout } = useAuth();
   const { darkMode, toggleDarkMode } = useTheme();
-  const navigate = useNavigate();
+  const router = useRouter();
+  const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
+
+  const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
+    setAnchorEl(event.currentTarget);
+  };
+
+  const handleClose = () => {
+    setAnchorEl(null);
+  };
 
   const handleLogout = () => {
     logout();
-    navigate('/login');
+    handleClose();
+    router.push('/login');
+  };
+
+  const handleProfile = () => {
+    handleClose();
+    router.push('/profile');
   };
 
   return (
-    <AppBar position="sticky" elevation={0} color="transparent">
-      <Toolbar sx={{ justifyContent: 'space-between', py: 1 }}>
-        <Typography 
-          variant="h6" 
-          component="div" 
-          sx={{ 
-            cursor: 'pointer',
+    <AppBar position="sticky" color="transparent" elevation={0}>
+      <Toolbar>
+        <Typography
+          variant="h6"
+          component="div"
+          sx={{
+            flexGrow: 1,
             fontWeight: 600,
-            fontSize: '1.25rem',
+            cursor: 'pointer',
             color: 'text.primary',
-          }} 
-          onClick={() => navigate('/')}
+          }}
+          onClick={() => router.push('/')}
         >
           Web App Base
         </Typography>
-        <Box display="flex" alignItems="center" gap={2}>
-          <IconButton onClick={toggleDarkMode} sx={{ mr: 1, color: 'text.primary' }}>
+
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+          <IconButton onClick={toggleDarkMode} color="inherit">
             {darkMode ? <Brightness7 /> : <Brightness4 />}
           </IconButton>
+
           {user ? (
             <>
-              <Typography variant="body2" sx={{ display: { xs: 'none', sm: 'block' }, color: 'text.primary' }}>
-                {user.full_name || user.email}
-              </Typography>
-              <Button sx={{ color: 'text.primary' }} onClick={() => navigate('/profile')}>
-                Profile
-              </Button>
-              <Button 
-                variant="outlined" 
-                onClick={handleLogout}
-                sx={{ 
-                  color: 'text.primary',
-                  borderColor: 'text.primary',
-                  '&:hover': {
-                    borderColor: 'text.primary',
-                    backgroundColor: (theme) => 
-                      theme.palette.mode === 'dark' 
-                        ? 'rgba(255, 255, 255, 0.1)' 
-                        : 'rgba(0, 0, 0, 0.05)',
-                  }
-                }}
+              <IconButton onClick={handleMenu} sx={{ p: 0, ml: 1 }}>
+                <Avatar
+                  alt={user.full_name}
+                  src={user.profile_picture || undefined}
+                  sx={{
+                    bgcolor: 'primary.main',
+                    width: 36,
+                    height: 36,
+                  }}
+                >
+                  {user.first_name?.[0] || user.email[0].toUpperCase()}
+                </Avatar>
+              </IconButton>
+              <Menu
+                anchorEl={anchorEl}
+                open={Boolean(anchorEl)}
+                onClose={handleClose}
+                transformOrigin={{ horizontal: 'right', vertical: 'top' }}
+                anchorOrigin={{ horizontal: 'right', vertical: 'bottom' }}
               >
-                Logout
-              </Button>
+                <MenuItem onClick={handleProfile}>Profile</MenuItem>
+                <MenuItem onClick={handleLogout}>Logout</MenuItem>
+              </Menu>
             </>
           ) : (
             <>
-              <Button sx={{ color: 'text.primary' }} onClick={() => navigate('/login')}>
+              <Button
+                onClick={() => router.push('/login')}
+                sx={{ color: 'text.primary' }}
+              >
                 Login
               </Button>
-              <Button 
-                variant="contained" 
-                onClick={() => navigate('/register')}
-                disableElevation
+              <Button
+                variant="contained"
+                onClick={() => router.push('/register')}
               >
                 Sign Up
               </Button>
